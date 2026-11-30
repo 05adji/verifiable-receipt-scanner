@@ -40,8 +40,10 @@ def call_with_backoff(
             return fn()
         except Exception as exc:
             msg = str(exc).lower()
-            is_rate_limit = "429" in msg or "rate limit" in msg or "quota" in msg
-            if not is_rate_limit or attempt == max_retries:
+            is_temporary_error = any(
+                code in msg for code in ("429", "503", "504", "rate limit", "quota", "unavailable")
+            )
+            if not is_temporary_error or attempt == max_retries:
                 raise
             wait_seconds = base_delay * (2 ** attempt)
             print(f"[Limit API 429] Menunggu {wait_seconds:.0f} detik sebelum coba lagi...")
