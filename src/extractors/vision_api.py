@@ -39,6 +39,7 @@ def extract_with_vision_api(
         prompt = (
             f"{SYSTEM_PROMPT}\n\n"
             "PERBAIKAN WAJIB: Pembacaan sebelumnya gagal cek matematika dengan pesan:\n"
+            "Baris modifier seperti '+No Topping', 'No Sugar', atau 'Less Ice' tanpa harga adalah catatan menu, bukan barang terpisah. Jangan pernah memindahkan nilai 'Tax'/'PPN' ke baris barang.\n"
             f"{correction_feedback}\n"
             "Periksa ulang angka di foto struk dengan teliti dan perbaiki field yang salah."
         )
