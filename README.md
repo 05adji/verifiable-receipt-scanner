@@ -2,7 +2,7 @@
 
 Sistem ekstraksi struk belanja Indonesia berbasis Vision AI yang dipasangkan dengan **Deterministic Math Verifier** (Python) agar AI tidak pernah bisa mengarang angka tanpa terdeteksi.
 
-[docs/demo.gif]
+![alt text](image.png)
 
 ## 🎯 Masalah yang Diselesaikan
 Model AI pembaca gambar sering keliru membaca angka struk belanja Indonesia (seperti spasi nyasar `"8. 000"`, format Rupiah `"Rp 16.000"`, atau pembulatan negatif `"(20)"`). Proyek ini memisahkan tugas secara tegas:
